@@ -9,6 +9,7 @@ public class TaskManagerTest {
         verifyTaskLifecycle();
         verifyValidationDoesNotChangeData();
         verifyListCopy();
+        verifyRestoredTasks();
         System.out.println("PASS: " + checks + " checks");
     }
 
@@ -62,6 +63,27 @@ public class TaskManagerTest {
         ArrayList<Task> copy = manager.getTasks();
         copy.clear();
         check(manager.getTasks().size() == 1, "Changing a returned list must not delete tasks.");
+    }
+
+    private static void verifyRestoredTasks() {
+        TaskManager manager = new TaskManager();
+        manager.addTask("Old subject", "Old task", DUE_DATE);
+        ArrayList<Task> saved = new ArrayList<>();
+        saved.add(new Task(7, "JAVA", "Restored task", DUE_DATE, true));
+        saved.add(new Task(3, "Math", "Another task", DUE_DATE, false));
+        manager.restoreTasks(saved);
+        saved.clear();
+        check(manager.getTasks().size() == 2 && manager.findTaskById(1) == null,
+                "Restoration must replace the previous list and own its list structure.");
+        check(manager.findTaskById(7).isCompleted(), "Restored completion must be preserved.");
+        check(manager.addTask("JAVA", "Next task", DUE_DATE).getId() == 8,
+                "Next ID must follow the largest restored ID, not the list size or last row.");
+
+        ArrayList<Task> exhausted = new ArrayList<>();
+        exhausted.add(new Task(Integer.MAX_VALUE, "JAVA", "Last ID", DUE_DATE, false));
+        manager.restoreTasks(exhausted);
+        expectInvalid(() -> manager.addTask("JAVA", "Overflow", DUE_DATE));
+        check(manager.getTasks().size() == 1, "ID overflow must not change the task list.");
     }
 
     private static void expectInvalid(Runnable action) {

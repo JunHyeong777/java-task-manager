@@ -55,7 +55,7 @@ public class Task {
     // 같은 패키지의 메뉴에서도 같은 검증을 사용한다.
     static String validateText(String value, String fieldName) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(fieldName + "을(를) 입력해 주세요.");
+            throw new IllegalArgumentException(fieldName + " 입력은 필수입니다.");
         }
         if (value.contains("\t") || value.contains("\n") || value.contains("\r")) {
             throw new IllegalArgumentException(fieldName + "에는 탭이나 줄바꿈을 사용할 수 없습니다.");

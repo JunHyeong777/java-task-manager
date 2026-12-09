@@ -77,3 +77,7 @@ java -cp out Main
 ## 테스트 기록
 
 주요 기능, 잘못된 입력, 저장·복원과 파일 오류 처리의 확인 결과 및 개선 사항은 [TEST_RESULTS.md](TEST_RESULTS.md)에 정리했다.
+
+## 프로젝트 개요 발표자료
+
+[발표자료 PDF](docs/project-overview.pdf)

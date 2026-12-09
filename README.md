@@ -45,6 +45,19 @@ javac -encoding UTF-8 --release 21 -d out src/Main.java src/Task.java src/TaskMa
 java -cp out Main
 ```
 
+#### Windows PowerShell에서 한글이 깨지는 경우
+
+Windows PowerShell 5.1에서는 터미널과 Java의 인코딩 차이로 한글이 깨질 수 있다. 위 명령으로 컴파일한 뒤, 프로그램을 종료하고 같은 프로젝트 폴더에서 아래 명령을 순서대로 실행한다.
+
+```powershell
+[Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = [Console]::OutputEncoding
+java "-Dfile.encoding=UTF-8" "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp out Main
+```
+
+앞의 세 줄은 PowerShell 창을 새로 열 때 다시 적용한다. 같은 창에서 프로그램을 다시 실행할 때는 마지막 줄만 입력하면 된다.
+
 ## 사용 예시
 
 메뉴에서 `1`을 선택하고 다음 값을 입력한다.
